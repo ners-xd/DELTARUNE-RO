@@ -4,6 +4,7 @@
 
 # DELTARUNE în Română
 <b>NOTĂ</b>: Această pagină este doar pentru development. Pentru lansări oficiale ale modului, intră [aici](https://douper.itch.io/deltromana).
+Poți descărca patcher-ul pentru a aplica modul [aici](https://github.com/Douper2/Patch-DELTARUNE-romana).
 
 Această traducere a fost începută de Douper și am reușit să creăm un mod care traduce tot jocul DELTARUNE în limba română.
 Dacă întâmpini probleme, nu uita să le raportezi ori pe [server-ul de Discord](https://discord.gg/d74nGytPJH) ori aici printr-un Issue sau Pull Request.
