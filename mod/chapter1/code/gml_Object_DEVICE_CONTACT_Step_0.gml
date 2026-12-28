@@ -42,5 +42,5 @@
 /// REPLACE
     W = instance_create(88 + JA_XOFF, 20, obj_writer);
 /// CODE
-    W = instance_create(60 + JA_XOFF, 20, obj_writer);
+    W = instance_create(46 + JA_XOFF, 20, obj_writer);
 /// END
