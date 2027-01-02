@@ -58,18 +58,29 @@ class ROLoader : UMPLoader
 
     public override bool UseGlobalScripts => true;
 
-    public override string[] Symbols => chnum switch
+    public override string[] Symbols
     {
-        0 => new[] { "CHAPTER_SELECT" },
-        1 => new[] { "CHAPTER_1" },
-        2 => new[] { "CHAPTER_2" },
-        3 => new[] { "CHAPTER_3" },
-        4 => new[] { "CHAPTER_4" },
-        5 => new[] { "CHAPTER_5" },
-        6 => new[] { "CHAPTER_6" },
-        7 => new[] { "CHAPTER_7" },
-        _ => throw new NotImplementedException()
-    };
+        get
+        {
+            var symbols = chapter switch
+            {
+                0 => new[] { "CHAPTER_SELECT" },
+                1 => new[] { "CHAPTER_1" },
+                2 => new[] { "CHAPTER_2" },
+                3 => new[] { "CHAPTER_3" },
+                4 => new[] { "CHAPTER_4" },
+                5 => new[] { "CHAPTER_5" },
+                6 => new[] { "CHAPTER_6" },
+                7 => new[] { "CHAPTER_7" },
+                _ => throw new NotImplementedException()
+            };
+
+            return
+                data.Strings.Any(s => s.Content == "_ounce/") ? // Switch 2 (game_change -> "_ounce/")
+                [..symbols, "SWITCH_2"] :
+                symbols;
+        }
+    }
 
     public override string[] GetCodeNames(string filePath)
     {
