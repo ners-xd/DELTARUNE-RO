@@ -62,7 +62,7 @@ class ROLoader : UMPLoader
     {
         get
         {
-            var symbols = chapter switch
+            var symbols = chnum switch
             {
                 0 => new[] { "CHAPTER_SELECT" },
                 1 => new[] { "CHAPTER_1" },
@@ -92,17 +92,20 @@ class ROLoader : UMPLoader
         return entries.ToArray();
     }
 
-    public ROLoader(UMPWrapper wrapper, int chapter) : base(wrapper)
+    public ROLoader(UMPWrapper wrapper, int chapter, UndertaleData data) : base(wrapper)
     {
         chnum = chapter;
+        this.data = data;
     }
 
     public int chnum { get; set; }
+
+    public UndertaleData data { get; set; }
 }
 
 void BuildMod(int chapter)
 {
-    ROLoader loader = new ROLoader(UMP_WRAPPER, chapter);
+    ROLoader loader = new ROLoader(UMP_WRAPPER, chapter, Data);
 
     if(chapter > 0)
         if(ScriptQuestion("Dorești să fie înlocuit fișierul lang_ro.json cu cel din mod (sau să fie adăugat dacă nu este deja)?"))
